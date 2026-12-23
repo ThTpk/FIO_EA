@@ -15,7 +15,7 @@
 ## โครงสร้างข้อมูล
 
 - `tools/ea_data.py` — แหล่งข้อมูลเดียวของทุกทะเบียน (C, P, S, D, A, I, T, SC, GP)
-- `tools/build.py` — กรอก `reference data/EA_แบบฟอร์มเก็บข้อมูล.xlsx` และสร้าง `assets/data.js`
+- `tools/build.py` — กรอกแบบฟอร์ม `reference data/EA_แบบฟอร์มเก็บข้อมูล.xlsx` (เก็บไว้ในเครื่อง ไม่อยู่ใน repo) และสร้าง `assets/data.js`
 - `assets/processes.js` — แบบจำลอง Swim Lane · `assets/swimlane.js` — ตัววาด SVG
 
 ```
