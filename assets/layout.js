@@ -14,7 +14,7 @@
   header.className = 'topbar';
   header.innerHTML = `<div class="inner">
     <a class="brand" href="index.html"><span class="logo">EA</span>
-      <span>EA Case Study<small>กรณีศึกษาเพื่อการเรียนการสอน · ไม่ใช่เว็บไซต์ทางการ</small></span></a>
+      <span>Enterprise Architecture Example<small>กรณีศึกษา องค์การอุตสาหกรรมป่าไม้ · ไม่ใช่เว็บไซต์ทางการ</small></span></a>
     <nav class="nav">${nav}</nav></div>`;
   document.body.prepend(header);
   const bar = document.createElement('div');
