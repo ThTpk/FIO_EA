@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security & Roadmap · FIO EA</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<section class="hero"><div class="inner">
+  <span class="chip">Security · Gap Analysis · Roadmap</span>
+  <h1>ความมั่นคงปลอดภัย ช่องว่าง และแผนที่นำทาง</h1>
+  <p>เทียบมาตรการกับ ISO/IEC 27001 และแนวปฏิบัติ สกมช. แล้วรวบรวมช่องว่างครบ 5 ด้านเป็นแผนงานปีงบประมาณ 2570–2574</p>
+</div></section>
+
+<main class="wrap">
+  <section class="section" id="security">
+    <div class="head"><h2>มาตรการความมั่นคงปลอดภัย (แผ่นงาน 9)</h2><p>อ.อ.ป. ประกาศนโยบายความมั่นคงปลอดภัยสารสนเทศ อ้างอิง ISO/IEC 27001:2022 และมีแผน BCM ปี 2569 — สถานะที่ไม่มีหลักฐานเป็นการประเมินเบื้องต้น</p></div>
+    <div class="grid g4" id="secsum"></div>
+    <div id="stable" style="margin-top:14px"></div>
+  </section>
+
+  <section class="section" id="gap">
+    <div class="head"><h2>ทะเบียนช่องว่าง (แผ่นงาน 10)</h2></div>
+    <div id="gtable"></div>
+  </section>
+
+  <section class="section">
+    <div class="head"><h2>แผนที่นำทาง (Roadmap)</h2><p>จัดตามปีงบประมาณที่เริ่มดำเนินการและลำดับความสำคัญ</p></div>
+    <div class="grid g4" id="roadmap"></div>
+  </section>
+</main>
+
+<script src="assets/layout.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const { esc, table, badge, SEC, PRI } = UI, D = EA;
+const cnt = s => D.security.filter(x => x.status === s).length;
+document.getElementById('secsum').innerHTML = [['มีครบ', 'core'], ['มีบางส่วน', 'amber'], ['ยังไม่มี', 'red']].map(([s, c]) =>
+  `<div class="card kpi"><b>${cnt(s)}</b><span>${badge(s, SEC)}</span></div>`).join('') + `<div class="card kpi"><b>${D.security.length}</b><span>มาตรการทั้งหมด</span></div>`;
+document.getElementById('stable').innerHTML = table([
+  ['รหัส', s => `<code>${s.code}</code>`], ['ด้าน', s => esc(s.domain)], ['มาตรการที่ควรมี', s => `<b>${esc(s.control)}</b>`],
+  ['สถานะ', s => badge(s.status, SEC)], ['หลักฐาน', s => s.evidence ? `<small>${esc(s.evidence)}</small>` : '<small class="muted">—</small>'],
+  ['สิ่งที่คุ้มครอง', s => esc(s.protects)], ['ผู้รับผิดชอบ', s => esc(s.owner)],
+  ['ช่องว่าง', s => s.status === 'มีครบ' ? '' : badge('→ แผ่นงาน 10', { '→ แผ่นงาน 10': 'red' })],
+], D.security);
+const DOM = { 'ธุรกิจ': 'core', 'ข้อมูล': 'teak', 'ระบบงาน': 'support', 'เทคโนโลยี': 'gray', 'ความมั่นคงปลอดภัย': 'red' };
+document.getElementById('gtable').innerHTML = table([
+  ['รหัส', g => `<code>${g.code}</code>`], ['ด้าน', g => badge(g.domain, DOM)], ['สถานะปัจจุบัน (As-is)', g => esc(g.asis)],
+  ['ภาพเป้าหมาย (To-be)', g => esc(g.tobe)], ['มิติ', g => `<small>${esc(g.dim)}</small>`], ['โครงการที่เสนอ', g => `<b>${esc(g.project)}</b>`],
+  ['ลำดับ', g => badge(g.priority, PRI)], ['ปีงบ', g => g.year],
+], D.gaps);
+const years = [2570, 2571, 2572, 2573];
+document.getElementById('roadmap').innerHTML = years.map(y => {
+  const items = D.gaps.filter(g => g.year === y).sort((a, b) => ['สูง', 'กลาง', 'ต่ำ'].indexOf(a.priority) - ['สูง', 'กลาง', 'ต่ำ'].indexOf(b.priority));
+  return `<div class="card ${y === 2570 ? 'accent' : 'teak'}"><h3>ปีงบประมาณ ${y}</h3>${items.length ? `<ul>${items.map(g => `<li>${badge(g.priority, PRI)} <code>${g.code}</code> ${esc(g.project)}</li>`).join('')}</ul>`
+    : `<p class="muted">ติดตามผลและขยายผล: ใช้งาน ERP เต็มรูปแบบ, Dashboard ผู้บริหาร, ประเมินซ้ำตามเกณฑ์ SE-AM</p>`}</div>`;
+}).join('');
+</script>
+</body>
+</html>

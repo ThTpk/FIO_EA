@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology Architecture · FIO EA</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<section class="hero"><div class="inner">
+  <span class="chip">Technology Architecture · ร่าง</span>
+  <h1>สถาปัตยกรรมเทคโนโลยี (Technology Architecture)</h1>
+  <p>ศูนย์คอมพิวเตอร์ เครือข่าย คลาวด์ อุปกรณ์ผู้ใช้ และซอฟต์แวร์พื้นฐานที่ระบบงานพึ่งพา</p>
+</div></section>
+
+<main class="wrap">
+  <p class="note">ส่วนนี้เป็น <b>ร่างข้อมูลเบื้องต้น</b> จากโครงการในแผนปฏิบัติการดิจิทัล 2566–2570 (เครือข่าย, POE Switch, IP Phone, UPS, Data Zone, วงจรสื่อสาร) — ปีที่เริ่มใช้และสภาพต้องสำรวจจริงในการอบรมครั้งที่ 3</p>
+
+  <section class="section">
+    <div class="head"><h2>ปัญหาด้านเทคโนโลยีปัจจุบัน</h2></div>
+    <div class="grid g3">
+      <div class="card"><h3>อินเทอร์เน็ตภูมิภาค</h3><p>สัญญาณช้าและขาดหาย ระยะห่างจากอุปกรณ์กระจายสัญญาณ และไฟฟ้าดับ/ตก กระทบ Video Conference</p></div>
+      <div class="card"><h3>คอมพิวเตอร์ล้าสมัย</h3><p>เครื่องใช้งานมา 10–20 ปี ไม่รองรับข้อมูลเชิงพื้นที่และโปรแกรมใหม่</p></div>
+      <div class="card"><h3>ทีมไอทีรวมศูนย์</h3><p>ฝ่ายสารสนเทศมีแห่งเดียวที่สำนักงานกลาง ภาคไม่มีบุคลากรไอที แก้ไขปัญหาล่าช้า</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="head"><h2>ทะเบียนโครงสร้างพื้นฐาน (แผ่นงาน 8)</h2></div>
+    <div id="ttable"></div>
+  </section>
+
+  <section class="section">
+    <div class="head"><h2>งบประมาณด้านเทคโนโลยีดิจิทัล (แผนปฏิบัติการดิจิทัล)</h2><p>หน่วย: ล้านบาท · รวม 147.89 ล้านบาท (2566–2570)</p></div>
+    <div class="card" id="budget"></div>
+  </section>
+
+  <section class="section">
+    <div class="head"><h2>แผนภาพเครือข่ายและโครงสร้างพื้นฐาน</h2></div>
+    <div class="placeholder"><b>อยู่ระหว่างจัดทำ</b>แผนภาพเครือข่ายสำนักงานกลาง–ภาค–เขต–สวนป่า และแผนผังศูนย์คอมพิวเตอร์ (As-is / To-be) รอข้อมูลจากฝ่ายสารสนเทศ</div>
+  </section>
+</main>
+
+<script src="assets/layout.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const { esc, table, badge, COND, codes } = UI, D = EA;
+document.getElementById('ttable').innerHTML = table([
+  ['รหัส', t => `<code>${t.code}</code>`], ['รายการ', t => `<b>${esc(t.name)}</b>`], ['ประเภท', t => badge(t.type)],
+  ['ที่ตั้ง', t => esc(t.loc)], ['ระบบงานที่พึ่งพา', t => codes(t.apps)], ['ปีที่เริ่มใช้', t => t.year || '<small class="muted">รอสำรวจ</small>'],
+  ['สภาพ', t => badge(t.cond, COND)], ['แผนในอนาคต (To-be)', t => `<small>${esc(t.tobe)}</small>`],
+], D.infra);
+const B = [['บุคลากร', [0.20, 0.68, 0.78, 0.38, 0.38]], ['กระบวนการ', [2.17, 6.98, 4.18, 0.18, 0.18]], ['เทคโนโลยีดิจิทัล', [14.20, 61.23, 21.93, 11.23, 23.23]]];
+const yrs = [2566, 2567, 2568, 2569, 2570], tot = yrs.map((_, i) => B.reduce((s, b) => s + b[1][i], 0)), mx = Math.max(...tot);
+const col = ['#9a6a3a', '#2f6f9f', '#26744f'];
+document.getElementById('budget').innerHTML = yrs.map((y, i) => `<div style="display:grid;grid-template-columns:60px 1fr 70px;gap:10px;align-items:center;margin:6px 0"><b>${y}</b>
+  <div style="display:flex;height:18px">${B.map((b, k) => `<div title="${b[0]} ${b[1][i]}" style="background:${col[k]};width:${b[1][i] / mx * 100}%"></div>`).join('')}</div><span>${tot[i].toFixed(2)}</span></div>`).join('')
+  + `<div class="legend">${B.map((b, k) => `<span><i style="background:${col[k]};border-color:${col[k]}"></i>${b[0]}</span>`).join('')}</div><p class="src">ปี 2567 สูงสุดจากโครงการ ERP (60 ล้านบาท)</p>`;
+</script>
+</body>
+</html>

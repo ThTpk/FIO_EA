@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Architecture · FIO EA</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<section class="hero"><div class="inner">
+  <span class="chip">Data Architecture · ร่าง</span>
+  <h1>สถาปัตยกรรมข้อมูล (Data Architecture)</h1>
+  <p>กลุ่มข้อมูลหลัก เจ้าของข้อมูล ชั้นความลับ ข้อมูลส่วนบุคคล และความสัมพันธ์ข้อมูลกับระบบงาน (CRUD)</p>
+</div></section>
+
+<main class="wrap">
+  <p class="note">ส่วนนี้เป็น <b>ร่างข้อมูลเบื้องต้น</b> จากแผนปฏิบัติการดิจิทัลและการวิเคราะห์กระบวนงาน — ต้องยืนยันกับเจ้าของข้อมูลในการอบรมครั้งที่ 2</p>
+
+  <section class="section">
+    <div class="head"><h2>ปัญหาด้านข้อมูลปัจจุบัน (As-is)</h2><p>จากการสัมภาษณ์ผู้บริหารในแผนปฏิบัติการดิจิทัล อ.อ.ป.</p></div>
+    <div class="grid g3">
+      <div class="card"><h3>ข้อมูลไม่เพียงพอต่อการตัดสินใจ</h3><p>ขาดข้อมูลตลาด ส่วนแบ่งตลาด และความต้องการลูกค้า การผลิตไม้จึงไม่สอดคล้องกับตลาด</p></div>
+      <div class="card"><h3>ไม่มีมาตรฐานข้อมูล</h3><p>ขาดโครงสร้างข้อมูลและ Data Standard ข้อมูลไม่เป็นหนึ่งเดียว มาจากหลายแหล่ง</p></div>
+      <div class="card"><h3>ไม่เรียลไทม์</h3><p>เรียกดูข้อมูลต้องผ่านหลายขั้นตอน รายงานคลังสินค้าทำด้วย Excel เป็นรายเดือน</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="head"><h2>ทะเบียนกลุ่มข้อมูล (แผ่นงาน 4)</h2></div>
+    <div id="dtable"></div>
+  </section>
+
+  <section class="section">
+    <div class="head"><h2>ตาราง CRUD: กลุ่มข้อมูล × ระบบงาน (แผ่นงาน 7)</h2><p>C สร้าง · R อ่าน · U แก้ไข · D ลบ — แถวที่มีมากกว่าหนึ่งระบบสร้างข้อมูลถูกทำเครื่องหมายให้กำหนดแหล่งข้อมูลหลัก</p></div>
+    <div id="crud"></div>
+  </section>
+
+  <section class="section">
+    <div class="head"><h2>แบบจำลองข้อมูลเชิงแนวคิด (Conceptual Data Model)</h2></div>
+    <div class="placeholder"><b>อยู่ระหว่างจัดทำ</b>แผนภาพความสัมพันธ์ระหว่างกลุ่มข้อมูล (ER) และพจนานุกรมข้อมูล จะเพิ่มหลังโครงการจัดทำมาตรฐานข้อมูล (Data Standard) ของ อ.อ.ป.</div>
+  </section>
+</main>
+
+<script src="assets/layout.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const { esc, table, badge, codes } = UI, D = EA;
+const CLS = { 'เปิดเผยได้': 'core', 'ใช้ภายใน': 'support', 'ลับ': 'amber', 'ลับมาก': 'red' };
+document.getElementById('dtable').innerHTML = table([
+  ['รหัส', d => `<code>${d.code}</code>`], ['กลุ่มข้อมูล', d => `<b>${esc(d.name)}</b><br><small>${esc(d.items)}</small>`],
+  ['เจ้าของข้อมูล', d => esc(d.owner)], ['ชั้นความลับ', d => badge(d.class, CLS)],
+  ['ข้อมูลส่วนบุคคล', d => d.pii === 'มี' ? badge('มี · PDPA', { 'มี · PDPA': 'red' }) : badge('ไม่มี')],
+  ['แหล่งสร้าง', d => codes(d.source)], ['ภาพเป้าหมาย', d => `<small>${esc(d.tobe)}</small>`],
+], D.data);
+
+const apps = [...new Set(D.crud.map(c => c.app))].sort();
+const rows = D.data.map(d => {
+  const r = D.crud.filter(c => c.data === d.code);
+  const creators = r.filter(c => c.use.includes('C')).length;
+  const note = creators > 1 ? badge('สร้างหลายแหล่ง', { 'สร้างหลายแหล่ง': 'red' }) : creators === 0 ? badge('ไม่มีระบบสร้าง', { 'ไม่มีระบบสร้าง': 'amber' }) : badge('ปกติ', { 'ปกติ': 'core' });
+  return `<tr><td><code>${d.code}</code> ${esc(d.name)}</td>${apps.map(a => { const c = r.find(x => x.app === a); return `<td style="text-align:center" title="${c ? esc(c.note) : ''}">${c ? `<b>${c.use}</b>` : ''}</td>`; }).join('')}<td>${creators}</td><td>${note}</td></tr>`;
+}).join('');
+document.getElementById('crud').innerHTML = `<div class="tbl-wrap"><table><thead><tr><th>กลุ่มข้อมูล</th>${apps.map(a => `<th>${a}</th>`).join('')}<th>ระบบสร้าง</th><th>ข้อสังเกต</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+</script>
+</body>
+</html>

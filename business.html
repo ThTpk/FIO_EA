@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Architecture · FIO EA</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<section class="hero">
+  <div class="inner">
+    <span class="chip">Business Architecture</span>
+    <h1>สถาปัตยกรรมธุรกิจ (Business Architecture)</h1>
+    <p>ทิศทางองค์กร โครงสร้าง ห่วงโซ่คุณค่า ขีดความสามารถ กระบวนงาน (พร้อม Swim Lane) และบริการของ อ.อ.ป. — สถานะปัจจุบัน (As-is) และภาพเป้าหมาย (To-be)</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <nav class="toc">
+    <a href="#overview">1 ภาพรวมธุรกิจ</a><a href="#strategy">2 วิสัยทัศน์และยุทธศาสตร์</a><a href="#org">3 โครงสร้างองค์กร</a>
+    <a href="#stakeholder">4 ผู้มีส่วนได้ส่วนเสีย</a><a href="#valuechain">5 ห่วงโซ่คุณค่า</a><a href="#capability">6 แผนที่ขีดความสามารถ</a>
+    <a href="#process">7 ทะเบียนกระบวนงาน</a><a href="#swimlane">8 Swim Lane</a><a href="#service">9 บริการ</a><a href="#bizit">10 ธุรกิจ ↔ ไอที</a>
+  </nav>
+
+  <!-- 1 -->
+  <section class="section" id="overview">
+    <div class="head"><span class="num">01</span><h2>ภาพรวมธุรกิจ</h2>
+      <p>อ.อ.ป. ตั้งขึ้นเมื่อ 1 ม.ค. 2490 เป็นรัฐวิสาหกิจตามพระราชกฤษฎีกา พ.ศ. 2499 ปัจจุบันสังกัดกระทรวงทรัพยากรธรรมชาติและสิ่งแวดล้อม กำกับโดย สคร. ต้องหารายได้เลี้ยงตนเองควบคู่กับภารกิจเชิงสังคมและสิ่งแวดล้อม</p></div>
+    <div class="grid g4" id="lines"></div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>พื้นที่ให้ผลผลิตตามชนิดไม้ (ไร่)</h3><div id="area"></div>
+        <p class="src">พื้นที่ทั้งหมด 1.065 ล้านไร่ · 239 สวนป่า · ให้ผลผลิต 734,871 ไร่ · อนุรักษ์ในเขตสวนป่า 133,853 ไร่ · มีปัญหา 117,179 ไร่</p></div>
+      <div class="card"><h3>สินทรัพย์ดำเนินธุรกิจ</h3>
+        <b>แหล่งท่องเที่ยวเชิงนิเวศ 9 แห่ง</b><ul id="eco"></ul>
+        <b style="display:block;margin-top:8px">โรงงานแปรรูปและตลาดค้าไม้</b><ul id="mills"></ul></div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="section" id="strategy">
+    <div class="head"><span class="num">02</span><h2>วิสัยทัศน์ พันธกิจ และแผนที่ยุทธศาสตร์</h2><p>แผนวิสาหกิจ อ.อ.ป. ระยะ 5 ปี (2566–2570): 6 ประเด็นยุทธศาสตร์ 16 กลยุทธ์</p></div>
+    <div class="card teak" style="text-align:center"><small>วิสัยทัศน์</small><h2 style="margin:4px 0" id="v"></h2><small id="ven"></small></div>
+    <h3 style="margin-top:18px">พันธกิจ</h3>
+    <div class="grid g3" id="missions"></div>
+    <h3 style="margin-top:18px">ประเด็นยุทธศาสตร์และกลยุทธ์</h3>
+    <div class="grid g3" id="strategies"></div>
+    <p class="note info" style="margin-top:12px">ค่านิยมองค์กร “4 ป. และ HAPPYs” · การพัฒนา 3 มิติ (เศรษฐกิจ สังคม สิ่งแวดล้อม) ใน 4 ระยะ: Creative Productivity → Co-Creation → Intelligence → Sustainability</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="section" id="org">
+    <div class="head"><span class="num">03</span><h2>โครงสร้างองค์กร</h2><p>14 หน่วยงานภายใต้ผู้อำนวยการ — สำนักงานกลาง 7 สำนัก · ส่วนภูมิภาค 5 ภาค · สถาบันคชบาลแห่งชาติฯ · สำนักธุรกิจคาร์บอนและนวัตกรรม (บุคลากรราว 1,250 คน)</p></div>
+    <div class="org" id="orgchart"></div>
+    <p class="src" style="margin-top:10px">ที่มา: หน้าโครงสร้างหน่วยงานและแผนภูมิรายสำนักบนเว็บไซต์ อ.อ.ป. (แสดงเฉพาะชื่อหน่วยงาน) · งานด้านไอทีอยู่ที่ฝ่ายสารสนเทศ สำนักวิจัยพัฒนาและสารสนเทศ เพียงแห่งเดียว</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="section" id="stakeholder">
+    <div class="head"><span class="num">04</span><h2>ผู้มีส่วนได้ส่วนเสียหลัก</h2></div>
+    <div class="grid g4">
+      <div class="card"><h3>ผู้รับบริการ / ลูกค้า</h3><ul><li>ผู้ประกอบการอุตสาหกรรมไม้ ผู้ประมูลไม้</li><li>ประชาชนผู้ซื้อผลิตภัณฑ์ไม้</li><li>นักท่องเที่ยว</li><li>เจ้าของช้าง / ควาญช้าง</li><li>เอกชนผู้ซื้อคาร์บอนเครดิต / CSR</li></ul></div>
+      <div class="card"><h3>หน่วยงานกำกับ</h3><ul><li>คณะกรรมการ อ.อ.ป.</li><li>กระทรวงทรัพยากรธรรมชาติและสิ่งแวดล้อม</li><li>สคร. กระทรวงการคลัง (SE-AM)</li><li>กรมบัญชีกลาง (e-GP) · สตง.</li></ul></div>
+      <div class="card"><h3>พันธมิตร / หน่วยงานเชื่อมโยง</h3><ul><li>อบก. (T-VER) · ผู้ตรวจประเมิน VVB</li><li>FSC / ผู้ตรวจรับรอง</li><li>กรมป่าไม้ · กรมอุทยานฯ · กรมปศุสัตว์</li><li>ททท. · กรมการท่องเที่ยว · อบจ.</li></ul></div>
+      <div class="card"><h3>ภายในและชุมชน</h3><ul><li>พนักงานและสหภาพแรงงาน (สร.ออป.)</li><li>ชุมชนรอบสวนป่า / หมู่บ้านป่าไม้</li><li>เกษตรกรผู้ปลูกไม้เศรษฐกิจ</li><li>ผู้รับจ้าง / คู่ค้า</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="section" id="valuechain">
+    <div class="head"><span class="num">05</span><h2>ห่วงโซ่คุณค่า (Value Chain)</h2><p>วิเคราะห์ตามแผนวิสาหกิจ ฉบับปรับปรุง 1/2569 — จุดอ่อนสำคัญคือ “กระบวนการทำงานตลอด Value Chain ยังขาดประสิทธิภาพ” (W3)</p></div>
+    <div class="chain">
+      <div class="step"><b>ปลูกและบำรุงสวนป่า</b><span>กล้าไม้ · ปลูก · บำรุง · FSC</span></div>
+      <div class="step"><b>ทำไม้ออก</b><span>ตัดฟัน · ชักลาก · วัดปริมาตร</span></div>
+      <div class="step"><b>แปรรูป / อุตสาหกรรมไม้</b><span>โรงเลื่อย · อบ · อัดน้ำยา · เฟอร์นิเจอร์</span></div>
+      <div class="step"><b>การตลาดและการขาย</b><span>ประมูล · ตลาดกลาง · FIO SHOP</span></div>
+      <div class="step"><b>บริการ</b><span>ท่องเที่ยว · ช้าง · รับจ้างปลูกป่า · คาร์บอน</span></div>
+    </div>
+    <div class="support-row">
+      <div>โครงสร้างพื้นฐานองค์กร: บัญชี การเงิน กฎหมาย ยุทธศาสตร์ ที่ดิน</div>
+      <div>บริหารทรัพยากรมนุษย์: สรรหา พัฒนา KM ค่าตอบแทน</div>
+      <div>พัฒนาเทคโนโลยี: GIS · T-VER · วิจัยสายพันธุ์ · ดิจิทัล</div>
+      <div>จัดซื้อจัดจ้าง: e-GP · พัสดุ · จ้างเหมาทำไม้</div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h3>จุดแข็งในห่วงโซ่</h3><ul>
+        <li>พื้นที่สวนป่าถูกกฎหมายมากที่สุดในประเทศ วัตถุดิบมีเสถียรภาพ</li><li>ไม้สวนป่าได้รับรอง FSC เข้าถึงตลาดพรีเมียม</li>
+        <li>ธุรกิจไม้สักครบวงจร ปลูก–แปรรูป–ผลิตภัณฑ์</li><li>องค์ความรู้คชศาสตร์และความพร้อม T-VER / Premium T-VER</li></ul></div>
+      <div class="card"><h3>จุดอ่อนในห่วงโซ่</h3><ul>
+        <li>ต้นทุนการผลิตสูง เครื่องจักรโรงเลื่อยล้าสมัย</li><li>การจัดการสต็อกและขนส่งล่าช้า กระบวนการขายเกิน 1 สัปดาห์</li>
+        <li>ยอดขายเติบโตต่ำ ขาดข้อมูลตลาด</li><li>ระบบสารสนเทศไม่เพียงพอ ขาด ERP และฐานข้อมูลกลาง</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="section" id="capability">
+    <div class="head"><span class="num">06</span><h2>แผนที่ขีดความสามารถ (Business Capability Map)</h2><p>ระดับ 1 (C01–C07) และระดับ 2 · แถบสี = ระดับความพร้อมดิจิทัลปัจจุบัน (1 ยังไม่มีระบบ – 5 ดิจิทัลเต็มรูปแบบ)</p></div>
+    <div class="capmap" id="capmap"></div>
+    <h3 style="margin-top:18px">ทะเบียนขีดความสามารถ (แผ่นงาน 1)</h3>
+    <div id="captable"></div>
+  </section>
+
+  <!-- 7 -->
+  <section class="section" id="process">
+    <div class="head"><span class="num">07</span><h2>ทะเบียนกระบวนงานหลัก (แผ่นงาน 2)</h2><p>16 กระบวนงาน อย่างน้อย 2 กระบวนงานต่อขีดความสามารถ · คลิกรหัสเพื่อดู Swim Lane</p></div>
+    <div id="proctable"></div>
+  </section>
+
+  <!-- 8 -->
+  <section class="section" id="swimlane">
+    <div class="head"><span class="num">08</span><h2>Swim Lane ของกระบวนงาน (As-is)</h2><p>แสดงผู้รับผิดชอบแต่ละขั้นตอน ระบบงานที่ใช้ (ป้ายสีน้ำเงิน) และจุดที่ยังใช้เอกสาร/Excel — เลือกกระบวนงาน</p></div>
+    <div class="tabs" id="proctabs"></div>
+    <div id="procpanels"></div>
+    <div class="legend"><span><i class="start"></i>เริ่ม / สิ้นสุด</span><span><i></i>กิจกรรม</span><span><i class="sys"></i>ทำในระบบงาน</span><span><i class="doc"></i>เอกสาร / กระดาษ / Excel</span><span><i class="dec"></i>จุดตัดสินใจ</span><span>– – ข้อมูลส่งต่อภายนอก</span></div>
+  </section>
+
+  <!-- 9 -->
+  <section class="section" id="service">
+    <div class="head"><span class="num">09</span><h2>ทะเบียนบริการ (แผ่นงาน 3)</h2><p>บริการที่ส่งมอบแก่ผู้รับบริการภายนอก พร้อมระดับดิจิทัลปัจจุบันและภาพเป้าหมายจากมุมมองผู้รับบริการ</p></div>
+    <div class="grid g3" id="services"></div>
+  </section>
+
+  <!-- 10 -->
+  <section class="section" id="bizit">
+    <div class="head"><span class="num">10</span><h2>ความเชื่อมโยงธุรกิจ ↔ ระบบงาน</h2><p>กระบวนงานใดใช้ระบบงานใด (● ใช้ระบบ · ○ ใช้ Excel/กระดาษ) — ช่องว่างแสดงพื้นที่ที่ยังไม่มีระบบรองรับ</p></div>
+    <div id="matrix"></div>
+  </section>
+</main>
+
+<script src="assets/layout.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/swimlane.js"></script>
+<script src="assets/processes.js"></script>
+<script>
+const { esc, badge, table, lvl, codes, groupClass } = UI, D = EA;
+const capName = Object.fromEntries(D.caps.map(c => [c.code, c.name]));
+
+// 1 overview
+document.getElementById('lines').innerHTML = D.org.business_lines.map((b, i) =>
+  `<div class="card ${i % 2 ? 'teak' : 'accent'}"><h3>${esc(b.name)}</h3><p style="font-size:.9rem">${esc(b.desc)}</p><ul>${b.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+const maxA = Math.max(...D.org.plantation_area.map(a => a[1]));
+document.getElementById('area').innerHTML = D.org.plantation_area.map(([n, v]) =>
+  `<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:.88rem"><span>${esc(n)}</span><b>${v.toLocaleString('th-TH', { maximumFractionDigits: 0 })}</b></div>
+   <div style="height:10px;background:#eef3f0;border-radius:6px"><div style="height:10px;border-radius:6px;background:var(--forest-500);width:${(v / maxA * 100).toFixed(1)}%"></div></div></div>`).join('');
+document.getElementById('eco').innerHTML = D.org.eco_sites.map(x => `<li>${esc(x)}</li>`).join('');
+document.getElementById('mills').innerHTML = D.org.sawmills.map(x => `<li>${esc(x)}</li>`).join('');
+
+// 2 strategy
+document.getElementById('v').textContent = `“${D.org.vision}”`;
+document.getElementById('ven').textContent = D.org.vision_en;
+document.getElementById('missions').innerHTML = D.org.missions.map((m, i) => `<div class="card"><span class="badge teak">พันธกิจ ${i + 1}</span><p style="margin:.5em 0 0">${esc(m)}</p></div>`).join('');
+document.getElementById('strategies').innerHTML = D.org.strategies.map(s =>
+  `<div class="card accent"><span class="badge core">ยุทธศาสตร์ ${s.no}</span><h3 style="margin-top:6px">${esc(s.name)}</h3><ul>${s.tactics.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
+
+// 3 org chart
+const U = Object.fromEntries(D.units.map(u => [u.abbr, u]));
+const unitBox = a => { const u = U[a]; return `<div class="unit"><b>${esc(u.name)} (${esc(u.abbr)})</b><ul>${u.subs.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>`; };
+const lines = [
+  ['รองผู้อำนวยการ (สายงานภูมิภาค 1)', ['ออป.เหนือบน', 'ออป.เหนือล่าง', 'ออป.กลาง', 'ส.คช.']],
+  ['รองผู้อำนวยการ (สายงานภูมิภาค 2)', ['ออป.ตอ.เฉียงเหนือ', 'ออป.ใต้', 'สคน.']],
+  ['รองผู้อำนวยการ (สายงานบริหาร)', ['สบก.', 'สบง.', 'สกม.', 'สนผ.', 'สวส.', 'สธต.']],
+];
+document.getElementById('orgchart').innerHTML = `
+  <div class="box">คณะกรรมการ อ.อ.ป. · คณะกรรมการตรวจสอบ · คณะอนุกรรมการ (รวมคณะอนุกรรมการด้านเทคโนโลยีดิจิทัล)</div>
+  <div class="box">ผู้อำนวยการ อ.อ.ป.</div>
+  <div class="row">${unitBox('สตส.')}</div>
+  ${lines.map(([t, us]) => `<div class="box l2">${t}</div><div class="row">${us.map(unitBox).join('')}</div>`).join('')}`;
+
+// 6 capability map
+const groups = [['หลัก', 'core', 'ขีดความสามารถหลัก (Core) — ส่งมอบคุณค่าแก่ลูกค้า'], ['สนับสนุน', 'support', 'ขีดความสามารถสนับสนุน (Support)'], ['บริหาร', 'mgmt', 'ขีดความสามารถด้านการบริหาร (Management)']];
+document.getElementById('capmap').innerHTML = groups.map(([g, cls, title]) =>
+  `<div class="capband ${cls}"><h4>${title}</h4><div class="caps">${D.caps.filter(c => c.group === g).map(c =>
+    `<div class="cap"><div class="t"><code>${c.code}</code>${esc(c.name)}</div><small>ความพร้อม ${lvl(c.level)}</small>
+     <ul>${c.l2.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></div>`).join('');
+document.getElementById('captable').innerHTML = table([
+  ['รหัส', c => `<code>${c.code}</code>`], ['ขีดความสามารถ', c => `<b>${esc(c.name)}</b><br><small>${esc(c.desc)}</small>`],
+  ['กลุ่ม', c => `<span class="badge ${groupClass(c.group)}">${c.group}</span>`], ['หน่วยงานเจ้าภาพ', c => esc(c.owner)],
+  ['ความพร้อม', c => `${c.level} ${lvl(c.level)}`], ['ภาพเป้าหมาย (To-be)', c => esc(c.tobe)],
+  ['กระบวนงาน', c => D.procs.filter(p => p.cap === c.code).map(p => `<code>${p.code}</code>`).join(' ')],
+], D.caps);
+
+// 7 process register
+document.getElementById('proctable').innerHTML = table([
+  ['รหัส', p => `<a href="#swimlane" onclick="showProc('${p.code}')"><code>${p.code}</code></a>`], ['กระบวนงาน', p => `<b>${esc(p.name)}</b>`],
+  ['C', p => `<code title="${esc(capName[p.cap])}">${p.cap}</code>`], ['หน่วยงานเจ้าของ', p => esc(p.owner)],
+  ['ระบบงาน', p => codes(p.apps)], ['ข้อมูล', p => codes(p.data)],
+  ['จุดที่ยังใช้กระดาษ / ป้อนซ้ำ', p => `<small>${esc(p.pain)}</small>`], ['ภาพเป้าหมาย (To-be)', p => `<small>${esc(p.tobe)}</small>`],
+], D.procs);
+
+// 8 swim lanes
+const tabs = document.getElementById('proctabs'), panels = document.getElementById('procpanels');
+tabs.innerHTML = D.procs.map(p => `<button data-p="${p.code}">${p.code} ${esc(p.name)}</button>`).join('');
+panels.innerHTML = D.procs.map(p => `
+  <div class="proc-panel" id="panel-${p.code}">
+    <h3>${p.code} · ${esc(p.name)} <span class="badge core">${p.cap} ${esc(capName[p.cap])}</span></h3>
+    <div class="proc-meta">
+      <div><b>หน่วยงานเจ้าของ</b>${esc(p.owner)}</div>
+      <div><b>ระบบงาน / ข้อมูล</b>${codes(p.apps)} · ${codes(p.data)}</div>
+      <div><b>ปัญหาปัจจุบัน (As-is)</b>${esc(p.pain)}</div>
+      <div><b>ภาพเป้าหมาย (To-be)</b>${esc(p.tobe)}</div>
+    </div>
+    <div class="sl-host" id="sl-${p.code}"></div>
+  </div>`).join('');
+const drawn = {};
+function showProc(code) {
+  tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.p === code));
+  panels.querySelectorAll('.proc-panel').forEach(el => el.classList.toggle('on', el.id === 'panel-' + code));
+  if (!drawn[code]) { Swimlane.render(SWIMLANES[code], document.getElementById('sl-' + code)); drawn[code] = 1; }
+}
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showProc(b.dataset.p); });
+showProc(location.hash.match(/^#P\d\d$/) ? location.hash.slice(1) : 'P06');
+window.addEventListener('beforeprint', () => D.procs.forEach(p => showProc(p.code)));
+
+// 9 services
+const channels = ['หน้าสำนักงาน', 'โทรศัพท์', 'เว็บไซต์ (ให้ข้อมูล)', 'ออนไลน์บางขั้นตอน', 'ออนไลน์ครบวงจร'];
+document.getElementById('services').innerHTML = D.services.map(s => `
+  <div class="card accent"><span class="badge gray">${s.code}</span><h3 style="margin-top:6px">${esc(s.name)}</h3>
+   <p style="font-size:.88rem"><b>ผู้รับบริการ:</b> ${esc(s.customer)}<br><b>ช่องทางหลัก:</b> ${esc(s.channel)}<br>
+   <b>ระดับดิจิทัล:</b> ${s.level}/5 ${lvl(s.level)}<br><b>กระบวนงาน:</b> ${codes(s.procs)} · <b>ระบบ:</b> ${codes(s.apps)}</p>
+   <div class="note" style="font-size:.85rem"><b>To-be:</b> ${esc(s.tobe)}</div></div>`).join('');
+
+// 10 matrix
+const apps = D.apps.map(a => a.code);
+const cell = (p, a) => p.apps.includes(a) ? '<b style="color:var(--forest-600)">●</b>' : '';
+document.getElementById('matrix').innerHTML = `<div class="tbl-wrap"><table><thead><tr><th>กระบวนงาน</th>${apps.map(a => `<th title="${esc(D.apps.find(x => x.code === a).name)}">${a}</th>`).join('')}<th>Excel/กระดาษ</th></tr></thead>
+  <tbody>${D.procs.map(p => `<tr><td><code>${p.code}</code> ${esc(p.name)}</td>${apps.map(a => `<td style="text-align:center">${cell(p, a)}</td>`).join('')}
+  <td style="text-align:center">${/Excel|กระดาษ|สมุด/.test(p.apps + p.pain) ? '○' : ''}</td></tr>`).join('')}</tbody></table></div>
+  <p class="src">A12 ERP และ A13 ศูนย์ข้อมูลกลาง ยังอยู่ในขั้นวางแผน จึงยังไม่มีกระบวนงานใช้งานในสถานะปัจจุบัน</p>`;
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIO Enterprise Architecture · องค์การอุตสาหกรรมป่าไม้</title>
+<meta name="description" content="สถาปัตยกรรมองค์กร (Enterprise Architecture) ขององค์การอุตสาหกรรมป่าไม้ (อ.อ.ป.)">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<section class="hero">
+  <div class="inner">
+    <span class="chip">Enterprise Architecture · As-is → To-be</span>
+    <h1>สถาปัตยกรรมองค์กร องค์การอุตสาหกรรมป่าไม้</h1>
+    <p id="vision"></p>
+    <div class="chips">
+      <span class="chip">รัฐวิสาหกิจ สังกัดกระทรวงทรัพยากรธรรมชาติและสิ่งแวดล้อม</span>
+      <span class="chip">แผนวิสาหกิจ 2566–2570</span>
+      <span class="chip">แผนปฏิบัติการดิจิทัล 2566–2570</span>
+      <span class="chip">เกณฑ์ SE-AM (สคร.)</span>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="section">
+    <div class="head"><h2>อ.อ.ป. โดยสังเขป</h2><p>ตัวเลขสำคัญจากแผนวิสาหกิจ อ.อ.ป. ระยะ 5 ปี (2566–2570) ฉบับปรับปรุง ครั้งที่ 1/2569 และแผนปฏิบัติการดิจิทัล</p></div>
+    <div class="grid g4" id="kpis"></div>
+  </section>
+
+  <section class="section">
+    <div class="head"><h2>กรอบสถาปัตยกรรมองค์กร 5 ด้าน</h2><p>โครงสร้างตามแบบฟอร์มเก็บข้อมูล EA (สอดคล้อง TOGAF และกรอบ EA ภาครัฐ) — คลิกแต่ละชั้นเพื่อดูรายละเอียด</p></div>
+    <div class="layers" id="layers"></div>
+  </section>
+
+  <section class="section">
+    <div class="head"><h2>การเชื่อมโยงยุทธศาสตร์องค์กร → ยุทธศาสตร์ดิจิทัล → EA</h2><p>อ.อ.ป. เผยแพร่แผนภาพความสอดคล้องระหว่างประเด็นยุทธศาสตร์ 6 ด้าน ยุทธศาสตร์ด้านดิจิทัล 3 ด้าน และหลักเกณฑ์ด้านการพัฒนาเทคโนโลยีดิจิทัลของ สคร.</p></div>
+    <div class="grid g3">
+      <div class="card accent"><h3>ยุทธศาสตร์ดิจิทัลที่ 1</h3><p>การพัฒนาศักยภาพด้านดิจิทัลของบุคลากร</p><small>กลยุทธ์: เสริมสร้างองค์ความรู้และทักษะด้านดิจิทัล · บริหารอัตรากำลังบุคลากรด้านดิจิทัล</small></div>
+      <div class="card accent"><h3>ยุทธศาสตร์ดิจิทัลที่ 2</h3><p>การพัฒนากระบวนการปฏิบัติงานสู่องค์กรดิจิทัล</p><small>รวมโครงการจ้างที่ปรึกษาจัดทำสถาปัตยกรรมองค์กร (EA) · มาตรฐานข้อมูล (Data Standard) · Digital Transformation Roadmap</small></div>
+      <div class="card accent"><h3>ยุทธศาสตร์ดิจิทัลที่ 3</h3><p>การพัฒนาเทคโนโลยีดิจิทัลเพื่อสนับสนุนการดำเนินธุรกิจ</p><small>ERP (60 ลบ.) · GIS รองรับ Carbon Credit · ขายสินค้าออนไลน์ · ศูนย์ข้อมูลกลาง · ระบบคำนวณปริมาตรไม้ · Web Portal</small></div>
+    </div>
+    <p class="note info" style="margin-top:14px">วิสัยทัศน์ด้านดิจิทัล: “เป็นองค์กรที่มีการประยุกต์ใช้เทคโนโลยีดิจิทัลมาปรับใช้กับทุกส่วนของธุรกิจ (Digital Transformation) เพื่อเพิ่มขีดความสามารถทางการแข่งขันได้อย่างมีประสิทธิภาพและยั่งยืน” · พันธกิจดิจิทัล F-I-O: Forward · Innovation · Operational Excellence</p>
+  </section>
+
+  <section class="section">
+    <div class="head"><h2>การสืบย้อน (Traceability) ของรหัสอ้างอิง</h2><p>ทุกองค์ประกอบอ้างถึงกันด้วยรหัสเดียวกับแบบฟอร์ม Excel</p></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>รหัส</th><th>องค์ประกอบ</th><th>จำนวน</th><th>เชื่อมกับ</th><th>หน้า</th></tr></thead>
+      <tbody id="trace"></tbody>
+    </table></div>
+  </section>
+
+  <section class="section">
+    <div class="head"><h2>แหล่งข้อมูล</h2><p>ข้อมูลด้านธุรกิจยืนยันจากเอกสารเผยแพร่ของ อ.อ.ป. · ข้อมูลระบบงาน ข้อมูล และเทคโนโลยีเป็น “ร่าง” สำหรับการอบรม EA ต้องยืนยันกับคณะทำงาน</p></div>
+    <div class="card"><ul id="sources" class="src"></ul></div>
+  </section>
+</main>
+
+<script src="assets/layout.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const { esc } = UI, D = EA;
+document.getElementById('vision').innerHTML = `วิสัยทัศน์ “<b>${esc(D.org.vision)}</b>” (${esc(D.org.vision_en)}) — เว็บไซต์นี้รวบรวมสถาปัตยกรรมองค์กรของ อ.อ.ป. ทั้งด้านธุรกิจ ข้อมูล ระบบงาน เทคโนโลยี และความมั่นคงปลอดภัย พร้อมแผนที่นำทางสู่ภาพเป้าหมาย`;
+document.getElementById('kpis').innerHTML = D.org.kpis.map(([v, l]) => `<div class="card kpi"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+
+const layers = [
+  ['ba', 'business.html', 'Business Architecture', 'สถาปัตยกรรมธุรกิจ', [`${D.caps.length} ขีดความสามารถ`, `${D.procs.length} กระบวนงาน + Swim Lane`, `${D.services.length} บริการ`, 'โครงสร้างองค์กร 14 หน่วยงาน', 'Value Chain']],
+  ['da', 'data.html', 'Data Architecture', 'สถาปัตยกรรมข้อมูล', [`${D.data.length} กลุ่มข้อมูล`, 'ชั้นความลับ / PDPA', `ตาราง CRUD ${D.crud.length} คู่`, 'ร่าง']],
+  ['aa', 'application.html', 'Application Architecture', 'สถาปัตยกรรมระบบงาน', [`${D.apps.length} ระบบงาน`, 'การประเมิน TIME', `${D.ifaces.length} การเชื่อมต่อ`, 'ร่าง']],
+  ['ta', 'technology.html', 'Technology Architecture', 'สถาปัตยกรรมเทคโนโลยี', [`${D.infra.length} โครงสร้างพื้นฐาน`, 'Data Center / เครือข่าย / คลาวด์', 'ร่าง']],
+  ['sa', 'roadmap.html', 'Security & Roadmap', 'ความมั่นคงปลอดภัยและแผนที่นำทาง', [`${D.security.length} มาตรการ (ISO/IEC 27001)`, `${D.gaps.length} ช่องว่าง`, 'Roadmap 2570–2574']],
+];
+document.getElementById('layers').innerHTML = layers.map(([k, h, en, th, items]) =>
+  `<a class="layer ${k}" href="${h}"><div class="lh">${en}<small>${th}</small></div>
+   <div class="lb">${items.map(i => `<span class="badge ${i === 'ร่าง' ? 'amber' : 'gray'}">${esc(i)}</span>`).join('')}</div></a>`).join('');
+
+const trace = [
+  ['C', 'ขีดความสามารถ (Capability)', D.caps.length, 'P, S', 'business.html#capability'],
+  ['P', 'กระบวนงาน (Process)', D.procs.length, 'C, A, D', 'business.html#process'],
+  ['S', 'บริการ (Service)', D.services.length, 'P, A', 'business.html#service'],
+  ['D', 'กลุ่มข้อมูล (Data Entity)', D.data.length, 'A (CRUD), I', 'data.html'],
+  ['A', 'ระบบงาน (Application)', D.apps.length, 'D, I, T', 'application.html'],
+  ['I', 'การเชื่อมต่อ (Interface)', D.ifaces.length, 'A, D', 'application.html#iface'],
+  ['T', 'โครงสร้างพื้นฐาน (Technology)', D.infra.length, 'A', 'technology.html'],
+  ['SC', 'มาตรการความมั่นคงปลอดภัย', D.security.length, 'T, A, D', 'roadmap.html#security'],
+  ['GP', 'ช่องว่างและแผนที่นำทาง', D.gaps.length, 'ทุกด้าน', 'roadmap.html#gap'],
+];
+document.getElementById('trace').innerHTML = trace.map(r => `<tr><td><code>${r[0]}xx</code></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><a href="${r[4]}">เปิด</a></td></tr>`).join('');
+document.getElementById('sources').innerHTML = D.sources.map(s => `<li>${esc(s.title)} — ${s.url.startsWith('http') ? `<a href="${esc(s.url.split(' ')[0])}" target="_blank" rel="noopener">${esc(s.url)}</a>` : esc(s.url)}</li>`).join('');
+</script>
+</body>
+</html>
