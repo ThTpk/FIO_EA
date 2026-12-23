@@ -14,14 +14,11 @@
   header.className = 'topbar';
   header.innerHTML = `<div class="inner">
     <a class="brand" href="index.html"><span class="logo">EA</span>
-      <span>Enterprise Architecture Example<small>กรณีศึกษา องค์การอุตสาหกรรมป่าไม้ · ไม่ใช่เว็บไซต์ทางการ</small></span></a>
+      <span>Enterprise Architecture Example<small>กรณีศึกษา องค์การอุตสาหกรรมป่าไม้ · ไม่ใช่เว็บไซต์ทางการ (not an official website)</small></span></a>
     <nav class="nav">${nav}</nav></div>`;
   document.body.prepend(header);
-  const bar = document.createElement('div');
-  bar.className = 'disclaimer';
-  bar.setAttribute('role', 'note');
-  bar.innerHTML = '<b>เว็บไซต์กรณีศึกษาเพื่อการศึกษา — ไม่ใช่เว็บไซต์ทางการขององค์การอุตสาหกรรมป่าไม้ (อ.อ.ป.)</b> · ไม่มีการเก็บข้อมูลส่วนบุคคล ไม่มีการล็อกอินหรือชำระเงิน · ข้อมูลรวบรวมจากเอกสารเผยแพร่สาธารณะ';
-  document.body.prepend(bar);
+  const bar = document.querySelector('.disclaimer');
+  if (bar) document.body.prepend(bar); // keep notice above the header
 
   const footer = document.createElement('footer');
   footer.innerHTML = `เว็บไซต์กรณีศึกษา จัดทำเพื่อการศึกษา ไม่ใช่เว็บไซต์ทางการของ อ.อ.ป. · หลักสูตรสถาปัตยกรรมองค์กร (Enterprise Architecture) · ข้อมูลรวบรวมจากแหล่งสาธารณะ ณ ธันวาคม 2569
