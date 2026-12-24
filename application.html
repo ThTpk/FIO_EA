@@ -15,7 +15,7 @@
 </div></section>
 
 <main class="wrap">
-  <p class="note">ส่วนนี้เป็น <b>ร่างข้อมูลเบื้องต้น</b> — ชื่อระบบอ้างอิงแผนปฏิบัติการดิจิทัลและบริการบนเว็บไซต์ อ.อ.ป. คะแนนคุณค่าทางธุรกิจและคุณภาพทางเทคนิคเป็นค่าสมมติฐานเพื่อการอบรม ต้องให้หน่วยงานผู้ใช้และฝ่ายสารสนเทศประเมินจริง</p>
+  <p class="note">ส่วนนี้เป็น <b>ร่างข้อมูลเบื้องต้น</b> — รายชื่อระบบตรวจสอบกับแผนภาพสถาปัตยกรรมระบบงาน As-is/To-be ในแผนปฏิบัติการดิจิทัล อ.อ.ป. ประจำปี 2568 และบริการบนเว็บไซต์ อ.อ.ป. (ดูคอลัมน์ "ที่มา") ส่วนคะแนนคุณค่าทางธุรกิจ คุณภาพทางเทคนิค และผู้ดูแลระบบเป็นค่าสมมติฐานเพื่อการอบรม ต้องให้หน่วยงานผู้ใช้และฝ่ายสารสนเทศประเมินจริง</p>
 
   <section class="section">
     <div class="head"><h2>ทะเบียนระบบงาน (แผ่นงาน 5)</h2></div>
@@ -33,8 +33,8 @@
   </section>
 
   <section class="section">
-    <div class="head"><h2>แผนภาพภูมิทัศน์ระบบงาน (Application Landscape)</h2></div>
-    <div class="placeholder"><b>อยู่ระหว่างจัดทำ</b>แผนภาพการเชื่อมต่อระบบงานทั้งองค์กร (As-is / To-be) จะจัดทำหลังยืนยันทะเบียนระบบงานกับฝ่ายสารสนเทศ</div>
+    <div class="head"><h2>ภูมิทัศน์ระบบงาน (Application Landscape)</h2><p>จัดกลุ่มตามแผนภาพสถาปัตยกรรมระบบงาน As-is (หน้า 37) และ To-be (หน้า 43) ในแผนปฏิบัติการดิจิทัล อ.อ.ป. ประจำปี 2568</p></div>
+    <div id="landscape" class="grid g3"></div>
   </section>
 </main>
 
@@ -43,10 +43,11 @@
 <script src="assets/app.js"></script>
 <script>
 const { esc, table, badge, STATUS, TIME } = UI, D = EA;
+const SRCB = s => { const l = s[0], m = { V: ['ยืนยัน', 'core'], P: ['บางส่วน', 'support'], I: ['สันนิษฐาน', 'amber'] }[l] || ['สันนิษฐาน', 'amber']; return `<small>${badge(m[0], { [m[0]]: m[1] })} ${esc(s.slice(3))}</small>`; };
 document.getElementById('atable').innerHTML = table([
   ['รหัส', a => `<code>${a.code}</code>`], ['ระบบงาน', a => `<b>${esc(a.name)}</b>`], ['เจ้าของ', a => esc(a.owner)],
   ['ผู้ดูแล', a => esc(a.maint)], ['สถานะ', a => badge(a.status, STATUS)], ['คุณค่า', a => a.value], ['คุณภาพ', a => a.quality],
-  ['TIME', a => badge(a.time, TIME)], ['ที่มา', a => `<small>${a.src.startsWith('V') ? badge('ยืนยัน', { 'ยืนยัน': 'core' }) : badge('สันนิษฐาน', { 'สันนิษฐาน': 'amber' })} ${esc(a.src.slice(3))}</small>`],
+  ['TIME', a => badge(a.time, TIME)], ['ที่มา', a => SRCB(a.src)],
 ], D.apps);
 
 // TIME quadrant (SVG)
@@ -64,6 +65,7 @@ document.getElementById('atable').innerHTML = table([
 })();
 
 const nameOf = c => (D.apps.find(a => a.code === c) || {}).name;
+document.getElementById('landscape').innerHTML = D.appLandscape.map(g => `<div class="card"><h3>${esc(g.layer)}</h3><ul>${g.apps.map(c => `<li><code>${c}</code> ${esc(nameOf(c))}</li>`).join('')}</ul></div>`).join('');
 document.getElementById('itable').innerHTML = table([
   ['รหัส', i => `<code>${i.code}</code>`], ['ต้นทาง', i => `<code title="${esc(nameOf(i.src))}">${i.src}</code>`],
   ['ปลายทาง', i => nameOf(i.dst) ? `<code title="${esc(nameOf(i.dst))}">${i.dst}</code>` : esc(i.dst)], ['ข้อมูล', i => `<code>${i.data}</code>`],

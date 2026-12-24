@@ -79,11 +79,17 @@ def build_xlsx():
     for t, u in E.SOURCES:
         ws.append([t, u])
     ws.append([])
-    ws.append(["รหัสระบบงาน", "ชื่อระบบงาน", "ที่มา (V = ยืนยันจากเอกสาร, I = สันนิษฐาน)"])
+    ws.append(["รหัสระบบงาน", "ชื่อระบบงาน", "ที่มา (V = ยืนยันจากเอกสาร, P = ยืนยันบางส่วน, I = สันนิษฐาน)"])
     for c in "ABC":
         ws.cell(ws.max_row, "ABC".index(c) + 1).font = Font(bold=True)
     for a in E.APPS:
         ws.append([a[0], a[1], a[7]])
+    ws.append([])
+    ws.append(["รหัสกลุ่มข้อมูล", "ชื่อกลุ่มข้อมูล", "ที่มา (V = ยืนยันจากเอกสาร, P = ยืนยันบางส่วน, I = สันนิษฐาน)"])
+    for i in range(1, 4):
+        ws.cell(ws.max_row, i).font = Font(bold=True)
+    for d in E.DATA:
+        ws.append([d[0], d[1], d[8]])
     ws.append([])
     ws.append(["รหัสกระบวนงาน", "ระดับความน่าเชื่อถือของ Swim Lane (V = ตามคู่มือ/ประกาศ, P = บางส่วน, I = สันนิษฐาน)", "เอกสารอ้างอิง"])
     for i in range(1, 4):
@@ -114,7 +120,10 @@ def build_js():
         "caps": keys(E.CAPS, ["code", "name", "group", "desc", "owner", "level", "tobe", "l2"]),
         "procs": keys(E.PROCS, ["code", "name", "cap", "owner", "apps", "data", "pain", "tobe"]),
         "services": keys(E.SERVICES, ["code", "name", "customer", "channel", "level", "procs", "apps", "tobe"]),
-        "data": keys(E.DATA, ["code", "name", "items", "owner", "class", "pii", "source", "tobe"]),
+        "data": keys(E.DATA, ["code", "name", "items", "owner", "class", "pii", "source", "tobe", "src"]),
+        "fioDataGroups": [{"name": n, "code": c} for n, c in E.FIO_DATA_GROUPS],
+        "openData": [{"name": n, "code": c} for n, c in E.OPEN_DATA],
+        "appLandscape": [{"layer": l, "apps": a} for l, a in E.APP_LANDSCAPE],
         "apps": apps,
         "ifaces": keys(E.IFACES, ["code", "src", "dst", "data", "method", "freq", "scope", "note"]),
         "crud": keys(E.CRUD, ["data", "app", "use", "note"]),

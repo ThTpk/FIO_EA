@@ -15,20 +15,34 @@
 </div></section>
 
 <main class="wrap">
-  <p class="note">ส่วนนี้เป็น <b>ร่างข้อมูลเบื้องต้น</b> จากแผนปฏิบัติการดิจิทัลและการวิเคราะห์กระบวนงาน — ต้องยืนยันกับเจ้าของข้อมูลในการอบรมครั้งที่ 2</p>
+  <p class="note">ส่วนนี้เป็น <b>ร่างข้อมูลเบื้องต้น</b> — ชื่อกลุ่มข้อมูลจับคู่กับแผนภาพสถาปัตยกรรมข้อมูล As-is ในแผนปฏิบัติการดิจิทัล อ.อ.ป. ประจำปี 2568 และชุดข้อมูลเปิดบน data.go.th แต่ <b>รายการข้อมูล ชั้นความลับ ข้อมูลส่วนบุคคล และตาราง CRUD เป็นสมมติฐาน</b> เพราะไม่มีเอกสารสาธารณะระบุไว้ ต้องยืนยันกับเจ้าของข้อมูลในการอบรมครั้งที่ 2</p>
 
   <section class="section">
-    <div class="head"><h2>ปัญหาด้านข้อมูลปัจจุบัน (As-is)</h2><p>จากการสัมภาษณ์ผู้บริหารในแผนปฏิบัติการดิจิทัล อ.อ.ป.</p></div>
+    <div class="head"><h2>ปัญหาด้านข้อมูลปัจจุบัน (As-is)</h2><p>จากการสัมภาษณ์ผู้บริหารและการวิเคราะห์สถานะปัจจุบันในแผนปฏิบัติการดิจิทัล อ.อ.ป.</p></div>
     <div class="grid g3">
       <div class="card"><h3>ข้อมูลไม่เพียงพอต่อการตัดสินใจ</h3><p>ขาดข้อมูลตลาด ส่วนแบ่งตลาด และความต้องการลูกค้า การผลิตไม้จึงไม่สอดคล้องกับตลาด</p></div>
       <div class="card"><h3>ไม่มีมาตรฐานข้อมูล</h3><p>ขาดโครงสร้างข้อมูลและ Data Standard ข้อมูลไม่เป็นหนึ่งเดียว มาจากหลายแหล่ง</p></div>
       <div class="card"><h3>ไม่เรียลไทม์</h3><p>เรียกดูข้อมูลต้องผ่านหลายขั้นตอน รายงานคลังสินค้าทำด้วย Excel เป็นรายเดือน</p></div>
+      <div class="card"><h3>ส่งข้อมูลภาครัฐล่าช้า</h3><p>การส่งข้อมูลเข้าระบบ GFMIS-SOE ล่าช้า เพราะงานบัญชี พัสดุ และบุคคลยังไม่อยู่ในระบบเดียว</p></div>
+      <div class="card"><h3>ขาด Master Data และการแลกเปลี่ยนข้อมูล</h3><p>แผนเสนอให้จัดทำบัญชีข้อมูล (Data Catalog) ข้อมูลหลัก (Master Data) และแลกเปลี่ยนข้อมูลผ่าน Web Service</p></div>
+      <div class="card"><h3>มีโครงสร้างธรรมาภิบาลข้อมูลแล้ว</h3><p>อ.อ.ป. แต่งตั้งคณะกรรมการธรรมาภิบาลข้อมูล เป็นจุดเริ่มต้นของการจัดทำมาตรฐานข้อมูล</p></div>
     </div>
+    <p class="src">ที่มา: แผนปฏิบัติการดิจิทัล อ.อ.ป. ประจำปี 2568 และแผนระยะ 5 ปี ฉบับปรับปรุง (ดูหน้าแรก › แหล่งอ้างอิง)</p>
   </section>
 
   <section class="section">
     <div class="head"><h2>ทะเบียนกลุ่มข้อมูล (แผ่นงาน 4)</h2></div>
     <div id="dtable"></div>
+  </section>
+
+  <section class="section">
+    <div class="head"><h2>กลุ่มข้อมูลตามแผนภาพสถาปัตยกรรมข้อมูลของ อ.อ.ป. (As-is 2568)</h2><p>แผนภาพ As-is แบ่งข้อมูลตามงานเป็น 23 กลุ่ม — กลุ่มที่ยังไม่มีในทะเบียนข้างบนคือส่วนที่ต้องเพิ่มในรอบถัดไป</p></div>
+    <div id="fiogroups"></div>
+  </section>
+
+  <section class="section">
+    <div class="head"><h2>ชุดข้อมูลเปิด (Open Data) ของ อ.อ.ป.</h2><p>12 ชุดบนศูนย์กลางข้อมูลเปิดภาครัฐ data.go.th — เป็นหลักฐานยืนยันว่ากลุ่มข้อมูลเหล่านี้มีอยู่จริง</p></div>
+    <div id="opendata"></div>
   </section>
 
   <section class="section">
@@ -48,12 +62,20 @@
 <script>
 const { esc, table, badge, codes } = UI, D = EA;
 const CLS = { 'เปิดเผยได้': 'core', 'ใช้ภายใน': 'support', 'ลับ': 'amber', 'ลับมาก': 'red' };
+const SRCB = s => { const l = s[0], m = { V: ['ยืนยัน', 'core'], P: ['บางส่วน', 'support'], I: ['สันนิษฐาน', 'amber'] }[l] || ['สันนิษฐาน', 'amber']; return `<small>${badge(m[0], { [m[0]]: m[1] })} ${esc(s.slice(3))}</small>`; };
 document.getElementById('dtable').innerHTML = table([
   ['รหัส', d => `<code>${d.code}</code>`], ['กลุ่มข้อมูล', d => `<b>${esc(d.name)}</b><br><small>${esc(d.items)}</small>`],
   ['เจ้าของข้อมูล', d => esc(d.owner)], ['ชั้นความลับ', d => badge(d.class, CLS)],
   ['ข้อมูลส่วนบุคคล', d => d.pii === 'มี' ? badge('มี · PDPA', { 'มี · PDPA': 'red' }) : badge('ไม่มี')],
-  ['แหล่งสร้าง', d => codes(d.source)], ['ภาพเป้าหมาย', d => `<small>${esc(d.tobe)}</small>`],
+  ['แหล่งสร้าง', d => codes(d.source)], ['ภาพเป้าหมาย', d => `<small>${esc(d.tobe)}</small>`], ['ที่มา', d => SRCB(d.src)],
 ], D.data);
+document.getElementById('fiogroups').innerHTML = table([
+  ['#', g => g.i + 1], ['กลุ่มข้อมูลในแผนภาพ อ.อ.ป.', g => esc(g.name)],
+  ['รหัสในทะเบียนนี้', g => g.code ? `<code>${g.code}</code>` : badge('ยังไม่มี', { 'ยังไม่มี': 'amber' })],
+], D.fioDataGroups.map((g, i) => Object.assign({ i }, g)));
+document.getElementById('opendata').innerHTML = table([
+  ['ชุดข้อมูล', o => esc(o.name)], ['กลุ่มข้อมูล', o => `<code>${o.code}</code>`],
+], D.openData);
 
 const apps = [...new Set(D.crud.map(c => c.app))].sort();
 const rows = D.data.map(d => {
