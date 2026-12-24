@@ -16,7 +16,7 @@
 
 <main class="wrap">
   <section class="section" id="security">
-    <div class="head"><h2>มาตรการความมั่นคงปลอดภัย (แผ่นงาน 9)</h2><p>อ.อ.ป. ประกาศนโยบายความมั่นคงปลอดภัยสารสนเทศ อ้างอิง ISO/IEC 27001:2022 และมีแผน BCM ปี 2569 — สถานะที่ไม่มีหลักฐานเป็นการประเมินเบื้องต้น</p></div>
+    <div class="head"><h2>มาตรการความมั่นคงปลอดภัย (แผ่นงาน 9)</h2><p>อ.อ.ป. ได้การรับรอง ISO/IEC 27001:2022 (มีการจ้างตรวจติดตามผล ต.ค. 2569) และมีแผน BCM ปี 2569 — คอลัมน์ "หลักฐาน" แยกระดับ ยืนยัน / บางส่วน / สันนิษฐาน สถานะที่ไม่มีหลักฐานเป็นการประเมินเบื้องต้น</p></div>
     <div class="grid g4" id="secsum"></div>
     <div id="stable" style="margin-top:14px"></div>
   </section>
@@ -37,12 +37,13 @@
 <script src="assets/app.js"></script>
 <script>
 const { esc, table, badge, SEC, PRI } = UI, D = EA;
+const SRCB = s => { const l = s[0], m = { V: ['ยืนยัน', 'core'], P: ['บางส่วน', 'support'], I: ['สันนิษฐาน', 'amber'] }[l] || ['สันนิษฐาน', 'amber']; return `<small>${badge(m[0], { [m[0]]: m[1] })} ${esc(s.slice(3))}</small>`; };
 const cnt = s => D.security.filter(x => x.status === s).length;
 document.getElementById('secsum').innerHTML = [['มีครบ', 'core'], ['มีบางส่วน', 'amber'], ['ยังไม่มี', 'red']].map(([s, c]) =>
   `<div class="card kpi"><b>${cnt(s)}</b><span>${badge(s, SEC)}</span></div>`).join('') + `<div class="card kpi"><b>${D.security.length}</b><span>มาตรการทั้งหมด</span></div>`;
 document.getElementById('stable').innerHTML = table([
   ['รหัส', s => `<code>${s.code}</code>`], ['ด้าน', s => esc(s.domain)], ['มาตรการที่ควรมี', s => `<b>${esc(s.control)}</b>`],
-  ['สถานะ', s => badge(s.status, SEC)], ['หลักฐาน', s => s.evidence ? `<small>${esc(s.evidence)}</small>` : '<small class="muted">—</small>'],
+  ['สถานะ', s => badge(s.status, SEC)], ['หลักฐาน', s => SRCB(s.src + ': ' + (s.evidence || 'ไม่มีเอกสารสาธารณะ'))],
   ['สิ่งที่คุ้มครอง', s => esc(s.protects)], ['ผู้รับผิดชอบ', s => esc(s.owner)],
   ['ช่องว่าง', s => s.status === 'มีครบ' ? '' : badge('→ แผ่นงาน 10', { '→ แผ่นงาน 10': 'red' })],
 ], D.security);
