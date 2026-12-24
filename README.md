@@ -6,7 +6,7 @@
 | หน้า | เนื้อหา |
 |---|---|
 | `index.html` | ภาพรวม EA ตัวเลขสำคัญ ความเชื่อมโยงยุทธศาสตร์องค์กร–ดิจิทัล แหล่งอ้างอิง |
-| `business.html` | Business Architecture: ธุรกิจ 4 กลุ่ม วิสัยทัศน์/ยุทธศาสตร์ โครงสร้างองค์กร ห่วงโซ่คุณค่า Capability Map ทะเบียนกระบวนงาน **Swim Lane 16 กระบวนงาน** บริการ และเมทริกซ์ธุรกิจ↔ระบบงาน |
+| `business.html` | Business Architecture: ธุรกิจ 4 กลุ่ม วิสัยทัศน์/ยุทธศาสตร์ โครงสร้างองค์กร ห่วงโซ่คุณค่า Capability Map ทะเบียนกระบวนงาน **Swim Lane 17 กระบวนงาน (ติดป้ายที่มาและระดับความน่าเชื่อถือ)** บริการ และเมทริกซ์ธุรกิจ↔ระบบงาน |
 | `data.html` | Data Architecture (ร่าง): กลุ่มข้อมูล ชั้นความลับ PDPA ตาราง CRUD |
 | `application.html` | Application Architecture (ร่าง): ทะเบียนระบบงาน TIME การเชื่อมต่อ |
 | `technology.html` | Technology Architecture (ร่าง): โครงสร้างพื้นฐาน งบดิจิทัล |

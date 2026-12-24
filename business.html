@@ -102,7 +102,7 @@
 
   <!-- 7 -->
   <section class="section" id="process">
-    <div class="head"><span class="num">07</span><h2>ทะเบียนกระบวนงานหลัก (แผ่นงาน 2)</h2><p>16 กระบวนงาน อย่างน้อย 2 กระบวนงานต่อขีดความสามารถ · คลิกรหัสเพื่อดู Swim Lane</p></div>
+    <div class="head"><span class="num">07</span><h2>ทะเบียนกระบวนงานหลัก (แผ่นงาน 2)</h2><p>17 กระบวนงาน อย่างน้อย 2 กระบวนงานต่อขีดความสามารถ · คลิกรหัสเพื่อดู Swim Lane · คอลัมน์ “ที่มา” บอกว่าขั้นตอนอ้างอิงคู่มือของ อ.อ.ป. หรือเป็นการสันนิษฐาน</p></div>
     <div id="proctable"></div>
   </section>
 
@@ -180,12 +180,18 @@ document.getElementById('captable').innerHTML = table([
   ['กระบวนงาน', c => D.procs.filter(p => p.cap === c.code).map(p => `<code>${p.code}</code>`).join(' ')],
 ], D.caps);
 
+// source / confidence of each swim lane
+const LV = { V: ['ตามคู่มือ / ประกาศ อ.อ.ป.', 'core'], P: ['มีเอกสารรองรับบางส่วน', 'amber'], I: ['สันนิษฐาน (ต้องยืนยัน)', 'red'] };
+const srcBadge = c => { const x = D.procSources[c]; return x ? `<span class="badge ${LV[x.level][1]}">${LV[x.level][0]}</span>` : ''; };
+const srcList = c => { const x = D.procSources[c]; return x ? x.refs.map(r => `<li>${esc(r)}</li>`).join('') : ''; };
+
 // 7 process register
 document.getElementById('proctable').innerHTML = table([
   ['รหัส', p => `<a href="#swimlane" onclick="showProc('${p.code}')"><code>${p.code}</code></a>`], ['กระบวนงาน', p => `<b>${esc(p.name)}</b>`],
   ['C', p => `<code title="${esc(capName[p.cap])}">${p.cap}</code>`], ['หน่วยงานเจ้าของ', p => esc(p.owner)],
   ['ระบบงาน', p => codes(p.apps)], ['ข้อมูล', p => codes(p.data)],
   ['จุดที่ยังใช้กระดาษ / ป้อนซ้ำ', p => `<small>${esc(p.pain)}</small>`], ['ภาพเป้าหมาย (To-be)', p => `<small>${esc(p.tobe)}</small>`],
+  ['ที่มา', p => srcBadge(p.code)],
 ], D.procs);
 
 // 8 swim lanes
@@ -200,6 +206,8 @@ panels.innerHTML = D.procs.map(p => `
       <div><b>ปัญหาปัจจุบัน (As-is)</b>${esc(p.pain)}</div>
       <div><b>ภาพเป้าหมาย (To-be)</b>${esc(p.tobe)}</div>
     </div>
+    <div class="note ${D.procSources[p.code].level === 'V' ? 'info' : ''}" style="margin:10px 0"><b>ที่มาของ Swim Lane:</b> ${srcBadge(p.code)}
+      <ul style="margin:6px 0 0">${srcList(p.code)}</ul></div>
     <div class="sl-host" id="sl-${p.code}"></div>
   </div>`).join('');
 const drawn = {};

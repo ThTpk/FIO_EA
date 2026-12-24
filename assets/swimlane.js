@@ -7,7 +7,7 @@
  */
 (function () {
   const NS = 'http://www.w3.org/2000/svg';
-  const LANE_HEAD = 150, COL_W = 176, LANE_H = 116, NODE_W = 140, NODE_H = 58, PAD_R = 24;
+  const LANE_HEAD = 150, COL_W = 176, LANE_H = 116, NODE_W = 148, NODE_H = 74, PAD_R = 24;
 
   function el(tag, attrs, parent) {
     const e = document.createElementNS(NS, tag);
