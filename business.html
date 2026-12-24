@@ -102,7 +102,7 @@
 
   <!-- 7 -->
   <section class="section" id="process">
-    <div class="head"><span class="num">07</span><h2>ทะเบียนกระบวนงานหลัก (แผ่นงาน 2)</h2><p>17 กระบวนงาน อย่างน้อย 2 กระบวนงานต่อขีดความสามารถ · คลิกรหัสเพื่อดู Swim Lane · คอลัมน์ “ที่มา” บอกว่าขั้นตอนอ้างอิงคู่มือของ อ.อ.ป. หรือเป็นการสันนิษฐาน</p></div>
+    <div class="head"><span class="num">07</span><h2>ทะเบียนกระบวนงานหลัก (แผ่นงาน 2)</h2><p>17 กระบวนงาน อย่างน้อย 2 กระบวนงานต่อขีดความสามารถ · คลิกรหัสเพื่อดู Swim Lane · คอลัมน์ “ที่มา” บอกว่าขั้นตอนอ้างอิงคู่มือของ อ.อ.ป. หรือเป็นการสันนิษฐาน และมีลิงก์ไปยังเอกสารต้นทางของแต่ละแถว</p></div>
     <div id="proctable"></div>
   </section>
 
@@ -183,7 +183,8 @@ document.getElementById('captable').innerHTML = table([
 // source / confidence of each swim lane
 const LV = { V: ['ตามคู่มือ / ประกาศ อ.อ.ป.', 'core'], P: ['มีเอกสารรองรับบางส่วน', 'amber'], I: ['สันนิษฐาน (ต้องยืนยัน)', 'red'] };
 const srcBadge = c => { const x = D.procSources[c]; return x ? `<span class="badge ${LV[x.level][1]}">${LV[x.level][0]}</span>` : ''; };
-const srcList = c => { const x = D.procSources[c]; return x ? x.refs.map(r => `<li>${esc(r)}</li>`).join('') : ''; };
+const srcLink = r => r.u ? `<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)} ↗</a>` : `${esc(r.t)} <span class="muted">(ไม่มีลิงก์สาธารณะ)</span>`;
+const srcList = c => { const x = D.procSources[c]; return x ? x.refs.map(r => `<li>${srcLink(r)}</li>`).join('') : ''; };
 
 // 7 process register
 document.getElementById('proctable').innerHTML = table([
@@ -191,7 +192,7 @@ document.getElementById('proctable').innerHTML = table([
   ['C', p => `<code title="${esc(capName[p.cap])}">${p.cap}</code>`], ['หน่วยงานเจ้าของ', p => esc(p.owner)],
   ['ระบบงาน', p => codes(p.apps)], ['ข้อมูล', p => codes(p.data)],
   ['จุดที่ยังใช้กระดาษ / ป้อนซ้ำ', p => `<small>${esc(p.pain)}</small>`], ['ภาพเป้าหมาย (To-be)', p => `<small>${esc(p.tobe)}</small>`],
-  ['ที่มา', p => srcBadge(p.code)],
+  ['ที่มา', p => `${srcBadge(p.code)}<ul class="srcrefs">${srcList(p.code)}</ul>`],
 ], D.procs);
 
 // 8 swim lanes
