@@ -103,6 +103,12 @@ def build_xlsx():
     for r in E.SECURITY:
         ws.append([r[0], r[2], r[7] + ": " + (r[4] or "ไม่มีเอกสารสาธารณะ (สันนิษฐาน)")])
     ws.append([])
+    ws.append(["รหัสช่องว่าง", "หลักฐาน (V/P/I)", "โครงการในแผนของ อ.อ.ป. และสถานะ (ปีงบในแผ่นงาน 10 เป็นข้อเสนอของกรณีศึกษา)"])
+    for i in range(1, 4):
+        ws.cell(ws.max_row, i).font = Font(bold=True)
+    for g in E.GAPS:
+        ws.append([g[0], g[8], g[9]])
+    ws.append([])
     ws.append(["รหัสกระบวนงาน", "ระดับความน่าเชื่อถือของ Swim Lane (V = ตามคู่มือ/ประกาศ, P = บางส่วน, I = สันนิษฐาน)", "เอกสารอ้างอิง"])
     for i in range(1, 4):
         ws.cell(ws.max_row, i).font = Font(bold=True)
@@ -142,7 +148,8 @@ def build_js():
         "infra": keys(E.INFRA, ["code", "name", "type", "loc", "apps", "year", "cond", "tobe", "src"]),
         "techLayers": [{"layer": l, "current": c, "improve": i} for l, c, i in E.TECH_LAYERS],
         "security": keys(E.SECURITY, ["code", "domain", "control", "status", "evidence", "protects", "owner", "src"]),
-        "gaps": keys(E.GAPS, ["code", "domain", "asis", "tobe", "dim", "project", "priority", "year"]),
+        "gaps": keys(E.GAPS, ["code", "domain", "asis", "tobe", "dim", "project", "priority", "year", "src", "fio"]),
+        "fioProjects": keys(E.FIO_PROJECTS, ["name", "budget", "due", "status", "gaps"]),
         "sources": [{"title": t, "url": u} for t, u in E.SOURCES],
         "procSources": {k: {"level": v[0], "refs": v[1]} for k, v in E.PROC_SOURCES.items()},
     }

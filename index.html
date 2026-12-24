@@ -72,7 +72,7 @@ const layers = [
   ['da', 'data.html', 'Data Architecture', 'สถาปัตยกรรมข้อมูล', [`${D.data.length} กลุ่มข้อมูล`, 'ชั้นความลับ / PDPA', `ตาราง CRUD ${D.crud.length} คู่`, 'ร่าง']],
   ['aa', 'application.html', 'Application Architecture', 'สถาปัตยกรรมระบบงาน', [`${D.apps.length} ระบบงาน`, 'การประเมิน TIME', `${D.ifaces.length} การเชื่อมต่อ`, 'ร่าง']],
   ['ta', 'technology.html', 'Technology Architecture', 'สถาปัตยกรรมเทคโนโลยี', [`${D.infra.length} โครงสร้างพื้นฐาน`, 'Data Center / เครือข่าย / คลาวด์', 'ร่าง']],
-  ['sa', 'roadmap.html', 'Security & Roadmap', 'ความมั่นคงปลอดภัยและแผนที่นำทาง', [`${D.security.length} มาตรการ (ISO/IEC 27001)`, `${D.gaps.length} ช่องว่าง`, 'Roadmap 2570–2574']],
+  ['sa', 'roadmap.html', 'Security & Roadmap', 'ความมั่นคงปลอดภัยและแผนที่นำทาง', [`${D.security.length} มาตรการ (ISO/IEC 27001)`, `${D.gaps.length} ช่องว่าง`, 'Roadmap 2570–2573 (ข้อเสนอ)']],
 ];
 document.getElementById('layers').innerHTML = layers.map(([k, h, en, th, items]) =>
   `<a class="layer ${k}" href="${h}"><div class="lh">${en}<small>${th}</small></div>
